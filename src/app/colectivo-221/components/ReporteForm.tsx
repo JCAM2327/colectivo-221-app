@@ -2,12 +2,9 @@
 
 import { useState, useCallback } from "react";
 import { Bus, Send, AlertCircle, CheckCircle2 } from "lucide-react";
-import {
-  agregarReporte,
-  obtenerUsuarioIdAnonimo,
-} from "@/app/colectivo-221/lib/store";
-import type { Sentido, EstadoReporte } from "@/app/colectivo-221/lib/tipos";
-import { ESTADOS_REPORTE, SENTIDOS } from "@/app/colectivo-221/lib/tipos";
+import { registrarReporte } from "@/app/colectivo-221/services/reportes";
+import type { Sentido, EstadoReporte } from "@/app/colectivo-221/core/types";
+import { ESTADOS_REPORTE, SENTIDOS } from "@/app/colectivo-221/core/types";
 import { selectClass, buttonPrimary, buttonSecondary } from "@/lib/styles";
 
 interface ReporteFormProps {
@@ -35,7 +32,7 @@ export function ReporteForm({ onExito }: ReporteFormProps = {}) {
           return;
         }
 
-        agregarReporte({ parada, sentido, estado });
+        registrarReporte({ parada, sentido, estado });
         setExito(true);
         setParada("");
         onExito?.();

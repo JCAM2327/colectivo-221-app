@@ -50,7 +50,7 @@ export default function Colectivo221Page() {
               Si estás en una parada y viste el colectivo, contanos el estado.
               Tu reporte ayuda a quien viene detrás.
             </p>
-            <ReporteForm onExito={() => {}} />
+            <ReporteForm />
           </div>
 
           <div className="rounded-panel border border-line bg-surface p-6 sm:p-8 shadow-card">

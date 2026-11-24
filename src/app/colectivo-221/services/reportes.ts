@@ -47,7 +47,7 @@ export function obtenerEstadisticaFrecuencia(
   const total = reportes.filter(
     (r) => r.parada.toLowerCase() === parada.toLowerCase() && r.sentido === sentido
   ).length;
-  return { promedio, total };
+  return { promedio, totalReportes: total };
 }
 
 export function estimarLlegadaParaParada(

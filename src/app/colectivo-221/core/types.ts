@@ -75,3 +75,20 @@ export interface EstimacionLlegada {
   estimado: string;
   confianza: "alta" | "media" | "baja" | "ninguna";
 }
+
+/** Opciones de estado para el form de reporte (value/label/tono para UI) */
+export const ESTADOS_REPORTE: {
+  value: EstadoReporte;
+  label: string;
+  tono: "info" | "warning" | "success";
+}[] = [
+  { value: "Recién pasó", label: "Recién pasó", tono: "info" },
+  { value: "Está llegando", label: "Está llegando", tono: "warning" },
+  { value: "Estoy arriba", label: "Estoy arriba", tono: "success" },
+];
+
+/** Opciones de sentido del recorrido para selects */
+export const SENTIDOS: { value: Sentido; label: string }[] = [
+  { value: "Mar del Plata → Santa Clara", label: "Mar del Plata → Santa Clara" },
+  { value: "Santa Clara → Mar del Plata", label: "Santa Clara → Mar del Plata" },
+];
