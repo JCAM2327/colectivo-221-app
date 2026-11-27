@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-ink: #17212b;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-accent: #0f766e;
+  --color-accent-strong: #115e59;
+  --color-accent-contrast: #ffffff;
+  --color-accent-2: #14b8a6;
+  --color-warning: #b45309;
+  --color-deep-line: #334155;
+  --color-deep-ink: #f8fafc;
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
+  --shadow-card: 0 8px 24px rgb(15 23 42 / 0.06);
+}
+
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--color-canvas); }
+button, input, select, textarea { font: inherit; }
+
+.consulta-horarios { display: grid; gap: 1rem; color: var(--color-muted); font-size: .875rem; }
+.consulta-horarios h2, .consulta-horarios h3 { margin: 0; color: var(--color-ink); font-size: 1rem; font-weight: 700; }
+.consulta-horarios > div { display: grid; gap: .4rem; }
+.consulta-horarios label { color: var(--color-ink); font-weight: 600; }
+.consulta-horarios select { min-height: 2.5rem; width: 100%; border: 1px solid var(--color-line); border-radius: var(--radius-control); background: white; padding: .5rem .75rem; color: var(--color-ink); }
+.resultado-horarios { display: grid; gap: .5rem; border-radius: var(--radius-control); background: var(--color-surface-muted); padding: 1rem; }
+.resultado-horarios p { margin: 0; }
+.resultado-horarios ul { margin: 0; padding-left: 1.25rem; }

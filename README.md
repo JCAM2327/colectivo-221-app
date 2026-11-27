@@ -2,13 +2,13 @@
 
 Prototipo para consultar el recorrido de la línea 221 (Mar del Plata ↔ Santa Clara) y compartir reportes ciudadanos sobre el paso del colectivo.
 
-El repositorio contiene el MVP original en Streamlit y el módulo más avanzado en Next.js que se integra en un portfolio. La información de llegadas es colaborativa y referencial: no hay GPS de los vehículos ni horarios oficiales cargados.
+El repositorio contiene el MVP original en Streamlit y la aplicación Next.js independiente. La información de llegadas es colaborativa y referencial: no hay GPS de los vehículos ni horarios oficiales cargados.
 
 ## Estado del proyecto
 
 | Implementación | Estado | Funcionalidades |
 |---|---|---|
-| **Next.js** (`src/app/colectivo-221/`) | Prototipo integrado en el portfolio hermano | Reportes, tablero local, consulta de horarios preparada, selector de sentido y variante, catálogo de paradas y vista de recorrido con mapa Leaflet/OpenStreetMap. |
+| **Next.js** (`src/features/colectivo-221/`, ruta en `src/app/`) | Aplicación autónoma en Next.js 15 | Reportes, tablero local, consulta de horarios preparada, selector de sentido y variante, catálogo de paradas y vista de recorrido con mapa Leaflet/OpenStreetMap. |
 | **Streamlit** (`app.py`) | MVP inicial | Formulario simple para reportar parada, sentido y estado. Muestra el reporte en pantalla; no lo persiste. |
 
 ### Avances recientes en Next.js
@@ -31,34 +31,53 @@ Las estimaciones usan los reportes almacenados en el navegador. No representan l
 ## Estructura
 
 ```text
-app.py                              # MVP standalone en Streamlit
-requirements.txt                    # Dependencia del MVP
-src/app/colectivo-221/
-├── page.tsx                        # Página del módulo Next.js
-├── components/                     # Formularios, tablero, recorrido y mapa
-├── core/
-│   ├── calculos.ts                 # Cálculos de frecuencia y estimación
-│   ├── datos.ts                    # Fuentes y acceso al catálogo
-│   ├── datos/paradas.ts            # Catálogo generado de paradas
-│   ├── store.ts                    # Persistencia local de reportes
-│   └── types.ts                    # Tipos del dominio
-├── map/                            # Configuración y utilidades de Leaflet
-└── services/                       # Casos de uso para reportes y horarios
+app.py
+requirements.txt
+src/
+├── app/                            # Rutas App Router y configuración global
+│   └── colectivo-221/page.tsx      # Entrada de ruta, delega a la feature
+├── components/ui/                  # Container, SectionHead
+├── features/colectivo-221/
+│   ├── arrivals/                   # Tablero y tarjeta de llegada
+│   ├── domain/                     # Tipos, cálculos, datos, persistencia
+│   │   └── data/paradas.ts         # Catálogo de paradas
+│   ├── maps/                       # Integración cliente Leaflet
+│   ├── reports/                    # Formulario de reportes
+│   ├── routes/                     # Recorrido, listado y selección de paradas
+│   ├── schedules/                  # Consulta de horarios
+│   └── services/                   # Casos de uso para reportes y horarios
+└── lib/                            # Estilos y configuración compartidos
 ```
 
-El módulo Next.js no es una aplicación autónoma. Sus aliases, componentes y estilos compartidos se resuelven dentro del portfolio hermano (`../portfolio-multidisciplinario`). No tiene `package.json`, `tsconfig.json` ni configuración Next.js propios.
+La aplicación Next.js es independiente del Portfolio y tiene sus propias dependencias, configuración y componentes visuales locales. La ruta principal `/` redirige a `/colectivo-221`. `src/app/` se limita al enrutamiento; la lógica del producto pertenece a `src/features/colectivo-221/`.
 
 ## Cómo ejecutar
 
 ### Next.js
 
-Desde la raíz del portfolio hermano, copiar `src/app/colectivo-221/` de este repositorio a `../src/app/colectivo-221/` (ajustar la ruta según la ubicación del portfolio) y ejecutar:
+Desde la raíz de este repositorio:
 
 ```bash
+npm install
 npm run dev
 ```
 
-Abrir `http://localhost:3000/colectivo-221`. El typecheck y el build también se ejecutan desde el portfolio con `npm run typecheck` y `npm run build`.
+Abrir `http://localhost:3000/colectivo-221`. Para verificar tipos y preparar el despliegue:
+
+```bash
+npx tsc --noEmit
+npm run build
+```
+
+Actualmente no hay una suite de pruebas automatizadas ni un runner configurado. Las funciones de cálculo del dominio son candidatas a pruebas unitarias cuando se incorpore esa infraestructura.
+
+### Despliegue en Vercel
+
+1. Importar en Vercel el repositorio `JCAM2327/colectivo-221-app`.
+2. Dejar **Root Directory** en `./` y el framework en **Next.js**.
+3. No definir comandos de instalación, build ni salida personalizados; Vercel detecta `npm install` y `next build` desde `package.json`.
+4. (Opcional) Configurar `NEXT_PUBLIC_SITE_URL` con la URL pública del sitio. El enlace al código ya apunta a este repositorio.
+5. Seleccionar **Deploy**. La aplicación quedará disponible en `/colectivo-221` y `/` redirigirá a esa ruta.
 
 ### Streamlit
 
