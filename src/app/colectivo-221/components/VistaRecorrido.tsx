@@ -2,10 +2,11 @@
 
 import { useState, useMemo } from "react";
 import { AlertTriangle } from "lucide-react";
-import type { Parada, Sentido } from "@/app/colectivo-221/core/types";
+import type { Sentido } from "@/app/colectivo-221/core/types";
 import { SENTIDOS } from "@/app/colectivo-221/core/types";
+import { obtenerParadaPorId } from "@/app/colectivo-221/core/datos";
 import { SelectorSentido } from "./SelectorSentido";
-import { ListadoParadas, PARADAS_DEMO } from "./ListadoParadas";
+import { ListadoParadas } from "./ListadoParadas";
 import { PanelParadaSeleccionada } from "./PanelParadaSeleccionada";
 import { SeccionMapa } from "./SeccionMapa";
 
@@ -17,11 +18,9 @@ export function VistaRecorrido() {
     string | null
   >(null);
 
-  const paradaSeleccionada = useMemo<Parada | null>(() => {
+  const paradaSeleccionada = useMemo(() => {
     if (!paradaSeleccionadaId) return null;
-    return (
-      PARADAS_DEMO.find((p) => p.id === paradaSeleccionadaId) ?? null
-    );
+    return obtenerParadaPorId(paradaSeleccionadaId) ?? null;
   }, [paradaSeleccionadaId]);
 
   return (

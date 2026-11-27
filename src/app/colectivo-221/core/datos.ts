@@ -4,10 +4,17 @@
 // Los arrays son privados; se accede mediante funciones para evitar mutación
 // accidental desde cualquier componente.
 // ============================================================================
-import type { Parada, Servicio, Fuente, Horario, TipoDia, Sentido } from "./types";
+import type { Parada, Servicio, Fuente, Horario, TipoDia, Sentido, Variante } from "./types";
+import { PARADAS_221, FUENTE_PARADAS } from "./datos/paradas";
 
-// Paradas conocidas de la línea 221 (vacías hasta cargar datos reales)
-const paradas221: Parada[] = [];
+// Catálogo de paradas extraído de un PDF de Moovit (terceros). No es
+// información oficial ni validada en campo: ver Parada.validadaCampo.
+const paradas221: Parada[] = PARADAS_221;
+
+// Variante de tramo que muestra la UI por defecto. El PDF publica 6 tramos
+// (3 variantes x 2 sentidos); hasta que no se elija otra, se usa (SC),
+// que es la única cuyo destino es Santa Clara del Mar.
+export const VARIANTE_POR_DEFECTO: Variante = "SC";
 
 // Tipos de servicios disponibles
 const servicios221: Servicio[] = [];
@@ -20,6 +27,10 @@ const horarios221: Horario[] = [];
 
 export function obtenerParadas(): Parada[] {
   return [...paradas221];
+}
+
+export function obtenerFuenteParadas(): string {
+  return FUENTE_PARADAS;
 }
 
 export function obtenerServicios(): Servicio[] {
@@ -35,12 +46,15 @@ export function obtenerHorarios(): Horario[] {
 }
 
 /**
- * Devuelve paradas filtradas por sentido, ordenadas por `orden`.
- * Equivalente a la lógica de consultas.ts pero con acceso controlado.
+ * Devuelve paradas filtradas por sentido y variante, ordenadas por `orden`.
+ * `variante` es opcional: sin ella se mezclan los 3 tramos de ese sentido.
  */
-export function obtenerParadasPorSentido(sentido: Sentido): Parada[] {
+export function obtenerParadasPorSentido(
+  sentido: Sentido,
+  variante?: Variante
+): Parada[] {
   return paradas221
-    .filter((p) => p.sentido === sentido)
+    .filter((p) => p.sentido === sentido && (!variante || p.variante === variante))
     .sort((a, b) => a.orden - b.orden);
 }
 
