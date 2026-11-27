@@ -33,9 +33,9 @@ export const FUENTE_PARADAS: FuenteParada = {
 const paradas221: Parada[] = PARADAS_221;
 
 // Variante de tramo que muestra la UI por defecto. El PDF publica 6 tramos
-// (3 variantes x 2 sentidos); hasta que no se elija otra, se usa (SC),
-// que es la única cuyo destino es Santa Clara del Mar.
-export const VARIANTE_POR_DEFECTO: Variante = "SC";
+// (3 variantes x 2 sentidos) y los 6 están cargados en core/datos/paradas.ts
+// (863 paradas); el default es MCo y se puede cambiar acá sin tocar los datos.
+export const VARIANTE_POR_DEFECTO: Variante = "MCo";
 
 // Tipos de servicios disponibles
 const servicios221: Servicio[] = [];

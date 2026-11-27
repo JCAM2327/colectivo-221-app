@@ -50,6 +50,16 @@ export interface Parada {
   variante: Variante;
   /** false = tomado de un PDF de terceros, aún sin validación en campo */
   validadaCampo: boolean;
+  /** Coordenadas GPS (lat, lng). Opcional: no todas las paradas del catálogo las tienen. */
+  lat?: number;
+  lng?: number;
+}
+
+/** Punto del recorrido para dibujo en mapa */
+export interface PuntoRecorrido {
+  lat: number;
+  lng: number;
+  orden?: number;
 }
 
 /** Tipo de servicio (ej. "Diurno", "Nocturno") vinculado a un sentido y tipo de día */
@@ -76,7 +86,7 @@ export interface Fuente {
 }
 
 /** Estado de validación de una parada del catálogo */
-export type EstadoValidacion = "no_validada" | "pendiente" | "validada";
+export type EstadoValidacion = "no_validada" | "pendiente" | "validada"; // estado del catálogo
 
 /** Trazabilidad de la fuente de datos de paradas */
 export interface FuenteParada {
@@ -103,6 +113,9 @@ export interface RecorridoParadas {
 /** Resultado de una estimación de llegada */
 export interface EstimacionLlegada {
   minutosDesdeUltimo: number | null;
+  intervalo: { p25: number; p50: number; p75: number } | null;
+  n: number; // cantidad de reportes usados para el cálculo
+  mae: number | null; // error absoluto medio histórico (opcional, poblado tras validación)
   promedioFrecuencia: number | null;
   estimado: string;
   confianza: "alta" | "media" | "baja" | "ninguna";

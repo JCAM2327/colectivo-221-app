@@ -2,9 +2,13 @@
 
 import { useState, useMemo } from "react";
 import { AlertTriangle } from "lucide-react";
-import type { Sentido } from "@/app/colectivo-221/core/types";
+import type { Parada, Sentido } from "@/app/colectivo-221/core/types";
 import { SENTIDOS } from "@/app/colectivo-221/core/types";
-import { obtenerParadaPorId } from "@/app/colectivo-221/core/datos";
+import {
+  obtenerParadaPorId,
+  obtenerParadasPorSentido,
+  VARIANTE_POR_DEFECTO,
+} from "@/app/colectivo-221/core/datos";
 import { SelectorSentido } from "./SelectorSentido";
 import { ListadoParadas } from "./ListadoParadas";
 import { PanelParadaSeleccionada } from "./PanelParadaSeleccionada";
@@ -18,7 +22,11 @@ export function VistaRecorrido() {
     string | null
   >(null);
 
-  const paradaSeleccionada = useMemo(() => {
+  const paradas = useMemo<Parada[]>(() => {
+    return obtenerParadasPorSentido(sentidoSeleccionado, VARIANTE_POR_DEFECTO);
+  }, [sentidoSeleccionado]);
+
+  const paradaSeleccionada = useMemo<Parada | null>(() => {
     if (!paradaSeleccionadaId) return null;
     return obtenerParadaPorId(paradaSeleccionadaId) ?? null;
   }, [paradaSeleccionadaId]);
@@ -62,7 +70,7 @@ export function VistaRecorrido() {
 
         <div className="sm:col-span-8 lg:col-span-7 space-y-4">
           <PanelParadaSeleccionada parada={paradaSeleccionada} />
-          <SeccionMapa />
+          <SeccionMapa paradas={paradas} paradaSeleccionadaId={paradaSeleccionadaId} />
         </div>
       </div>
 
