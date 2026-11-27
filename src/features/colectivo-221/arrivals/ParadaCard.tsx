@@ -61,6 +61,7 @@ export function ParadaCard({ parada, sentido }: ParadaCardProps) {
       )}
 
       <p className="text-[0.82rem] leading-relaxed text-muted">{estimacion.estimado}</p>
+      {ultimo?.comentario && <p className="rounded-lg bg-surface-muted px-3 py-2 text-xs leading-relaxed text-muted">Comentario: {ultimo.comentario}</p>}
     </article>
   );
 }

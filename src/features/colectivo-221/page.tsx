@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowDown, BusFront, Github, MapPinned, MessageCircleMore, Clock3 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { ReporteForm } from "./reports/ReporteForm";
+import { ObservacionPasoForm } from "./reports/ObservacionPasoForm";
+import { FlujoConsulta } from "./FlujoConsulta";
 import { TableroLlegadas } from "./arrivals/TableroLlegadas";
 import { ConsultaHorarios } from "./schedules/ConsultaHorarios";
-import { VistaRecorrido } from "./routes/VistaRecorrido";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -60,24 +60,17 @@ export default function Colectivo221Page() {
           </a>
         </section>
 
-        <div id="recorrido"><VistaRecorrido /></div>
+        <FlujoConsulta />
 
         <section id="llegadas" className="mt-7 scroll-mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,.045)] sm:p-7">
           <div className="mb-5 flex items-start gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-teal-50 text-[#087e75]"><Clock3 className="h-5 w-5" aria-hidden="true" /></span>
-            <div><h2 className="text-lg font-extrabold tracking-tight text-slate-950">Llegadas compartidas</h2><p className="mt-1 text-sm text-slate-500">Estimaciones según reportes recientes de pasajeros.</p></div>
+            <div><h2 className="text-lg font-extrabold tracking-tight text-slate-950">Reportes recientes</h2><p className="mt-1 text-sm text-slate-500">Estados compartidos por pasajeros; no son horarios oficiales ni estimaciones confirmadas.</p></div>
           </div>
           <TableroLlegadas />
         </section>
 
         <div className="mt-7 grid gap-7 lg:grid-cols-2">
-          <section id="reportar" className="scroll-mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,.045)] sm:p-7">
-            <div className="mb-5 flex items-start gap-3">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-teal-50 text-[#087e75]"><MessageCircleMore className="h-5 w-5" aria-hidden="true" /></span>
-              <div><h2 className="text-lg font-extrabold tracking-tight text-slate-950">¿Lo viste pasar?</h2><p className="mt-1 text-sm text-slate-500">Compartí el estado del colectivo en tu parada.</p></div>
-            </div>
-            <ReporteForm />
-          </section>
           <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,.045)] sm:p-7">
             <div className="mb-5 flex items-start gap-3">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-teal-50 text-[#087e75]"><Clock3 className="h-5 w-5" aria-hidden="true" /></span>
@@ -86,6 +79,11 @@ export default function Colectivo221Page() {
             <ConsultaHorarios />
           </section>
         </div>
+
+        <section className="mt-7 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,.045)] sm:p-7">
+          <div className="mb-5"><h2 className="text-lg font-extrabold tracking-tight text-slate-950">Registrar paso por una parada</h2><p className="mt-1 text-sm text-slate-500">Captura estructurada separada de los reportes de estado.</p></div>
+          <ObservacionPasoForm />
+        </section>
 
         <footer className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row">
           <p>Estimaciones comunitarias · Sin GPS en tiempo real</p>

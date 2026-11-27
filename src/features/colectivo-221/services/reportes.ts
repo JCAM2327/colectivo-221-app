@@ -11,7 +11,6 @@ import {
 } from "../domain/store";
 import {
   estimarLlegada,
-  promedioMinutosEntreReportes,
   minutosDesdeUltimoReporte,
 } from "../domain/calculos";
 
@@ -19,12 +18,14 @@ export function registrarReporte({
   parada,
   sentido,
   estado,
+  comentario,
 }: {
   parada: string;
   sentido: Sentido;
   estado: EstadoReporte;
+  comentario?: string;
 }): Reporte {
-  return agregarReporte({ parada, sentido, estado });
+  return agregarReporte({ parada, sentido, estado, comentario });
 }
 
 export function listarReportes(): Reporte[] {
@@ -43,11 +44,11 @@ export function obtenerEstadisticaFrecuencia(
   sentido: Sentido
 ): { promedio: number | null; totalReportes: number } {
   const reportes = obtenerReportes();
-  const promedio = promedioMinutosEntreReportes(reportes, parada, sentido);
   const total = reportes.filter(
     (r) => r.parada.toLowerCase() === parada.toLowerCase() && r.sentido === sentido
   ).length;
-  return { promedio, totalReportes: total };
+  // El intervalo entre reportes no identifica vehículos ni equivale a frecuencia.
+  return { promedio: null, totalReportes: total };
 }
 
 export function estimarLlegadaParaParada(

@@ -1,109 +1,41 @@
 "use client";
 
-import { BusFront, MapPin, ChevronRight } from "lucide-react";
+import { useMemo, useState } from "react";
+import { BusFront, MapPin, Search, ChevronRight } from "lucide-react";
 import type { Parada, Sentido } from "@/features/colectivo-221/domain/types";
-import {
-  obtenerParadasPorSentido,
-  obtenerFuenteParadas,
-  VARIANTE_POR_DEFECTO,
-} from "@/features/colectivo-221/domain/datos";
+import { obtenerParadasPorSentido, obtenerFuenteParadas, VARIANTE_POR_DEFECTO } from "@/features/colectivo-221/domain/datos";
 
-interface ListadoParadasProps {
+interface Props {
   sentido: Sentido;
   onSeleccionar: (parada: Parada) => void;
   paradaSeleccionadaId: string | null;
 }
 
-function etiquetaValidacion(valida: boolean): string {
-  return valida ? "validada" : "no validada en campo";
-}
-
-export function ListadoParadas({
-  sentido,
-  onSeleccionar,
-  paradaSeleccionadaId,
-}: ListadoParadasProps) {
-  const paradas = obtenerParadasPorSentido(sentido, VARIANTE_POR_DEFECTO);
+export function ListadoParadas({ sentido, onSeleccionar, paradaSeleccionadaId }: Props) {
+  const [busqueda, setBusqueda] = useState("");
+  const paradas = useMemo(() => obtenerParadasPorSentido(sentido, VARIANTE_POR_DEFECTO), [sentido]);
+  const resultados = useMemo(() => {
+    const q = busqueda.trim().toLocaleLowerCase("es");
+    return q ? paradas.filter((p) => p.nombre.toLocaleLowerCase("es").includes(q)).slice(0, 60) : paradas;
+  }, [busqueda, paradas]);
   const fuente = obtenerFuenteParadas();
 
-  if (paradas.length === 0) {
-    return (
-      <div className="rounded-panel border border-line bg-surface p-5 sm:p-6 shadow-card">
-        <h3 className="text-sm font-bold text-ink mb-3 flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
-          Paradas del recorrido
-        </h3>
-        <div className="rounded-control border border-line bg-surface-muted p-6 text-center text-muted">
-          <BusFront className="h-6 w-6 mx-auto mb-2 opacity-40" aria-hidden="true" />
-          <p className="text-sm">No hay paradas cargadas para este sentido.</p>
-          <p className="text-[0.8rem] mt-1">
-            El tramo {VARIANTE_POR_DEFECTO} todavía no tiene paradas en este
-            sentido.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="rounded-panel border border-line bg-surface p-5 sm:p-6 shadow-card">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
-        <h3 className="text-sm font-bold text-ink flex items-center gap-2">
-          <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
-          Paradas del recorrido
-        </h3>
-        <div className="text-right hidden sm:block">
-          <p className="text-[0.7rem] font-semibold text-muted">
-            Fuente: {fuente.nombre}
-          </p>
-          <p className="text-[0.7rem] text-muted">
-            {fuente.tipo} · {etiquetaValidacion(paradas[0].validadaCampo)}
-          </p>
-        </div>
-      </div>
-      <ul className="space-y-2 max-h-[400px] overflow-y-auto pr-2">
-        {paradas.map((p) => {
-          const estaSeleccionada = paradaSeleccionadaId === p.id;
-          return (
-            <button
-              key={p.id}
-              onClick={() => onSeleccionar(p)}
-              className={`w-full flex items-center justify-between gap-3 rounded-control border px-3 py-2.5 text-sm transition-colors ${
-                estaSeleccionada
-                  ? "border-accent bg-accent-soft text-accent-contrast"
-                  : "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-muted"
-              }`}
-            >
-              <div className="flex items-center gap-2 flex-1 min-w-0">
-                <span className="text-[0.72rem] font-medium text-muted block">
-                  {p.orden}°
-                </span>
-                <span className="font-medium truncate">{p.nombre}</span>
-                <span className="ml-auto text-[0.68rem] font-semibold text-muted">
-                  {etiquetaValidacion(p.validadaCampo)}
-                </span>
-              </div>
-              <ChevronRight
-                className={`h-3.5 w-3.5 transition-transform ${estaSeleccionada ? "rotate-90" : ""}`}
-                aria-hidden="true"
-              />
-            </button>
-          );
+    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5" aria-label="Buscar parada">
+      <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900"><MapPin className="h-4 w-4 text-[#087e75]" aria-hidden="true" />Buscá tu parada</h3>
+      <label className="relative block">
+        <span className="sr-only">Buscar por nombre de parada o calle</span>
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+        <input value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Nombre de parada o calle" className="h-12 w-full rounded-xl border border-slate-300 bg-slate-50 pl-10 pr-3 text-sm text-slate-900 outline-none focus:border-[#087e75] focus:ring-2 focus:ring-teal-100" />
+      </label>
+      <ul className="mt-3 max-h-[340px] space-y-1 overflow-y-auto pr-1" aria-label="Resultados de paradas">
+        {resultados.map((p) => {
+          const active = paradaSeleccionadaId === p.id;
+          return <li key={p.id}><button type="button" aria-pressed={active} onClick={() => onSeleccionar(p)} className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-sm transition ${active ? "border-[#087e75] bg-teal-50 text-teal-950" : "border-transparent text-slate-700 hover:border-slate-200 hover:bg-slate-50"}`}><span className="min-w-0"><span className="mr-2 text-xs text-slate-400">{p.orden}.</span><span className="font-semibold">{p.nombre}</span><span className="ml-2 text-[10px] text-slate-400">{p.validadaCampo ? "validada" : "sin validar"}</span></span><ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" /></button></li>;
         })}
+        {resultados.length === 0 && <li className="px-3 py-5 text-center text-sm text-slate-500">No encontramos paradas con ese nombre.</li>}
       </ul>
-      <p className="mt-3 text-[0.8rem] text-muted">
-        {paradas.length} parada{paradas.length === 1 ? "" : "s"} · tramo{" "}
-        {VARIANTE_POR_DEFECTO} · {fuente.tipo} ·{" "}
-        <a
-          href={fuente.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-accent underline"
-        >
-          ver fuente
-        </a>
-        · {fuente.observaciones ?? ""}
-      </p>
-    </div>
+      <p className="mt-2 text-[11px] leading-4 text-slate-500">{resultados.length} resultados · Fuente: {fuente.nombre}. Catálogo de terceros pendiente de validación en campo.</p>
+    </section>
   );
 }

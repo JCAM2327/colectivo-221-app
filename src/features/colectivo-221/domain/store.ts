@@ -48,17 +48,21 @@ export function agregarReporte({
   parada,
   sentido,
   estado,
+  comentario,
 }: {
   parada: string;
   sentido: Sentido;
   estado: EstadoReporte;
+  comentario?: string;
 }): Reporte {
   const reportes = leerReportes();
   const reporte: Reporte = {
     id: generarId(),
+    linea: "221",
     parada: parada.trim(),
     sentido,
     estado,
+    ...(comentario ? { comentario: comentario.slice(0, 300) } : {}),
     timestamp: new Date().toISOString(),
     usuarioId: obtenerUsuarioId(),
   };

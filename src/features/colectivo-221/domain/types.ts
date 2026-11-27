@@ -30,11 +30,31 @@ export const FILTRO_HORARIO_POR_DEFECTO: FiltroHorario = {
 /** Reporte ciudadano guardado en localStorage */
 export interface Reporte {
   id: string;
+  linea?: "221";
   parada: string;
   sentido: Sentido;
   estado: EstadoReporte;
+  comentario?: string;
   timestamp: string; // ISO 8601
   usuarioId: string; // ID anónimo del dispositivo
+}
+
+/** Evento de paso aportado por una persona; no identifica un vehículo ni mide duración. */
+export interface ObservacionPaso {
+  id: string;
+  linea: "221";
+  sentido: Sentido;
+  variante: Variante;
+  paradaId: string;
+  observadoEn: string;
+  registradoEn: string;
+  fuente: "ciudadana";
+  tipo: "paso_reportado";
+  calidad: "aportada_por_usuario";
+  estadoValidacion: "pendiente" | "sospechosa";
+  eventoId: null;
+  reportanteAnonimoId: string;
+  trazabilidad: { paradaValidadaCampo: boolean; almacenamiento: "localStorage" };
 }
 
 /** Variante de tramo publicada por la fuente (MCo / SC / MCh) */
