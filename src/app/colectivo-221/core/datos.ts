@@ -4,8 +4,29 @@
 // Los arrays son privados; se accede mediante funciones para evitar mutación
 // accidental desde cualquier componente.
 // ============================================================================
-import type { Parada, Servicio, Fuente, Horario, TipoDia, Sentido, Variante } from "./types";
-import { PARADAS_221, FUENTE_PARADAS } from "./datos/paradas";
+import type {
+  Parada,
+  Servicio,
+  Fuente,
+  FuenteParada,
+  Horario,
+  TipoDia,
+  Sentido,
+  Variante,
+} from "./types";
+import { PARADAS_221 } from "./datos/paradas";
+
+// Trazabilidad del catálogo de paradas. Vive acá (no en paradas.ts) porque
+// paradas.ts lo genera scripts/extraer_paradas.py y se pisa en cada corrida.
+export const FUENTE_PARADAS: FuenteParada = {
+  id: "moovit-linea-221",
+  nombre: "Moovit — Línea 221",
+  url: "https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-line-221-Mar_del_Plata-5055-1149591-720498-5",
+  fechaConsulta: "2026-11-27T00:00:00Z",
+  tipo: "tercero",
+  observaciones:
+    "Datos extraídos de PDF de Moovit (terceros). No son información oficial ni validados en campo. Requieren verificación antes de usarse en producción.",
+};
 
 // Catálogo de paradas extraído de un PDF de Moovit (terceros). No es
 // información oficial ni validada en campo: ver Parada.validadaCampo.
@@ -29,8 +50,8 @@ export function obtenerParadas(): Parada[] {
   return [...paradas221];
 }
 
-export function obtenerFuenteParadas(): string {
-  return FUENTE_PARADAS;
+export function obtenerFuenteParadas(): FuenteParada {
+  return { ...FUENTE_PARADAS };
 }
 
 export function obtenerServicios(): Servicio[] {

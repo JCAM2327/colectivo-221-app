@@ -14,12 +14,17 @@ interface ListadoParadasProps {
   paradaSeleccionadaId: string | null;
 }
 
+function etiquetaValidacion(valida: boolean): string {
+  return valida ? "validada" : "no validada en campo";
+}
+
 export function ListadoParadas({
   sentido,
   onSeleccionar,
   paradaSeleccionadaId,
 }: ListadoParadasProps) {
   const paradas = obtenerParadasPorSentido(sentido, VARIANTE_POR_DEFECTO);
+  const fuente = obtenerFuenteParadas();
 
   if (paradas.length === 0) {
     return (
@@ -42,10 +47,20 @@ export function ListadoParadas({
 
   return (
     <div className="rounded-panel border border-line bg-surface p-5 sm:p-6 shadow-card">
-      <h3 className="text-sm font-bold text-ink mb-3 flex items-center gap-2">
-        <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
-        Paradas del recorrido
-      </h3>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+        <h3 className="text-sm font-bold text-ink flex items-center gap-2">
+          <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
+          Paradas del recorrido
+        </h3>
+        <div className="text-right hidden sm:block">
+          <p className="text-[0.7rem] font-semibold text-muted">
+            Fuente: {fuente.nombre}
+          </p>
+          <p className="text-[0.7rem] text-muted">
+            {fuente.tipo} · {etiquetaValidacion(paradas[0].validadaCampo)}
+          </p>
+        </div>
+      </div>
       <ul className="space-y-2 max-h-[400px] overflow-y-auto pr-2">
         {paradas.map((p) => {
           const estaSeleccionada = paradaSeleccionadaId === p.id;
@@ -64,6 +79,9 @@ export function ListadoParadas({
                   {p.orden}°
                 </span>
                 <span className="font-medium truncate">{p.nombre}</span>
+                <span className="ml-auto text-[0.68rem] font-semibold text-muted">
+                  {etiquetaValidacion(p.validadaCampo)}
+                </span>
               </div>
               <ChevronRight
                 className={`h-3.5 w-3.5 transition-transform ${estaSeleccionada ? "rotate-90" : ""}`}
@@ -75,8 +93,16 @@ export function ListadoParadas({
       </ul>
       <p className="mt-3 text-[0.8rem] text-muted">
         {paradas.length} parada{paradas.length === 1 ? "" : "s"} · tramo{" "}
-        {VARIANTE_POR_DEFECTO} · fuente: {obtenerFuenteParadas()} ·{" "}
-        <span className="text-warning">sin validar en campo</span>
+        {VARIANTE_POR_DEFECTO} · {fuente.tipo} ·{" "}
+        <a
+          href={fuente.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent underline"
+        >
+          ver fuente
+        </a>
+        · {fuente.observaciones ?? ""}
       </p>
     </div>
   );

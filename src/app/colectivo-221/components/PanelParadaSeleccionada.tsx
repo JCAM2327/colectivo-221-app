@@ -7,6 +7,10 @@ interface PanelParadaSeleccionadaProps {
   parada: Parada | null;
 }
 
+function etiquetaValidacion(valida: boolean): string {
+  return valida ? "validada en campo" : "no validada en campo";
+}
+
 export function PanelParadaSeleccionada({ parada }: PanelParadaSeleccionadaProps) {
   if (!parada) {
     return (
@@ -42,11 +46,11 @@ export function PanelParadaSeleccionada({ parada }: PanelParadaSeleccionadaProps
           <div className="flex-1 min-w-0">
             <p className="text-base font-bold text-ink">{parada.nombre}</p>
             <span className="text-xs font-semibold text-accent uppercase tracking-wider">
-              Demo — parada de demostración
+              {etiquetaValidacion(parada.validadaCampo)}
             </span>
             <p className="mt-1 text-sm text-muted">
               Orden {parada.orden} en el sentido{" "}
-              {parada.sentido}
+              {parada.sentido} · variante {parada.variante}
             </p>
           </div>
         </div>
@@ -56,9 +60,26 @@ export function PanelParadaSeleccionada({ parada }: PanelParadaSeleccionadaProps
             Estado del servicio
           </p>
           <p className="text-sm text-ink">
-            Sin datos de tiempo real disponibles. Esta es una parada de
-            demostración; no hay reportes ni horarios asociados.
+            Sin datos de tiempo real disponibles. Esta parada proviene del
+            catálogo de referencia; no hay reportes ni horarios asociados.
           </p>
+        </div>
+
+        <div className="rounded-control border border-line-strong bg-surface p-3">
+          <p className="text-xs font-semibold text-muted uppercase tracking-wider mb-2">
+            Trazabilidad
+          </p>
+          <ul className="list-disc list-inside text-sm text-muted space-y-1">
+            <li>
+              Variante: <span className="font-semibold">{parada.variante}</span>
+            </li>
+            <li>
+              Validación:{" "}
+              <span className={parada.validadaCampo ? "text-success" : "text-warning"}>
+                {etiquetaValidacion(parada.validadaCampo)}
+              </span>
+            </li>
+          </ul>
         </div>
 
         <div className="rounded-control border border-line-strong bg-surface p-3">
@@ -66,7 +87,7 @@ export function PanelParadaSeleccionada({ parada }: PanelParadaSeleccionadaProps
             Próximos pasos
           </p>
           <ul className="list-disc list-inside text-sm text-muted space-y-1">
-            <li>Cargar datos reales de paradas y horarios</li>
+            <li>Validar parada en campo</li>
             <li>Integrar mapa interactivo del recorrido</li>
             <li>Conectar reportes ciudadanos a esta vista</li>
           </ul>

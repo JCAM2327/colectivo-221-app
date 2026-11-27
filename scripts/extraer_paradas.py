@@ -185,11 +185,9 @@ def _secciones(renglones: list[tuple[int, str]]) -> list[dict]:
 def _render(secciones: list[dict]) -> str:
     lineas = [
         "// Archivo GENERADO por scripts/extraer_paradas.py — no editar a mano.",
-        "// Fuente: PDF de Moovit (terceros), no es información oficial de la línea.",
+        "// La fuente (FUENTE_PARADAS) vive en core/datos.ts, que sí es editable.",
         "// Los conteos fueron validados contra el \"N paradas\" que declara el propio PDF.",
         'import type { Parada } from "../types";',
-        "",
-        'export const FUENTE_PARADAS = "Moovit (PDF de horarios y mapa, línea 221)";',
         "",
         "export const PARADAS_221: Parada[] = [",
     ]

@@ -68,15 +68,21 @@ export function VistaRecorrido() {
 
       <div className="mt-8 sm:mt-10 rounded-control border border-warning/30 bg-warning/5 p-4 text-sm text-warning text-center">
         <AlertTriangle className="h-4 w-4 mx-auto mb-2" aria-hidden="true" />
-        <p className="font-medium">Datos de demostración</p>
+        <p className="font-medium">Datos de referencia — no oficiales</p>
         <p className="text-[0.8rem] mt-1">
-          Las paradas mostradas son ficticias y solo sirven para probar la
-          interfaz. No representan paradas reales ni horarios oficiales de la
-          línea 221. Los datos reales de paradas están disponibles en{" "}
-          <a href="/assets/img/paradas.pdf" className="text-accent underline">
-            assets/img/paradas.pdf
+          Las paradas se extraen del catálogo de referencia de la línea 221
+          (PDF de Moovit, terceros). No son información oficial ni han sido
+          validadas en campo. Cada parada muestra su estado de validación.
+          Fuente:{" "}
+          <a
+            href="https://moovitapp.com/index/es-419/transporte_p%C3%BAblico-line-221-Mar_del_Plata-5055-1149591-720498-5"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent underline"
+          >
+            Moovit
           </a>
-          (origen: Moovit, no oficial).
+          .
         </p>
       </div>
     </section>
