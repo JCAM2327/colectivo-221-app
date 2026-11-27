@@ -14,8 +14,8 @@ export function FlujoConsulta() {
   const irAReporte = () => document.getElementById("reportar")?.scrollIntoView({ behavior: "smooth", block: "start" });
   return <>
     <div id="recorrido"><VistaRecorrido paradaSeleccionada={parada} sentidoSeleccionado={sentido} onSeleccionarParada={setParada} onCambioSentido={cambiarSentido} onReportar={irAReporte} /></div>
-    <section id="reportar" className="mt-7 scroll-mt-6 rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,.045)] sm:p-7">
-      <div className="mb-5"><h2 className="text-lg font-extrabold tracking-tight text-slate-950">¿Qué está sucediendo?</h2><p className="mt-1 text-sm text-slate-500">{parada ? `Línea 221 · ${parada.nombre} · ${sentido}` : "Elegí una parada para compartir un reporte ciudadano."}</p></div>
+    <section id="reportar" className="mt-5 scroll-mt-5 rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
+      <div className="mb-5"><p className="text-xs font-bold uppercase tracking-wider text-teal-800">Aporte opcional</p><h2 className="mt-1 text-lg font-extrabold tracking-tight text-slate-950">Reportar una situación</h2><p className="mt-1 text-sm text-slate-500">{parada ? `Línea 221 · ${parada.nombre} · ${sentido}` : "Elegí una parada arriba para completar el contexto automáticamente."}</p></div>
       <ReporteForm paradaContextual={parada} sentidoContextual={sentido} />
     </section>
   </>;

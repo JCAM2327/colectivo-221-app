@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
 import { Bus, ArrowRight, Filter } from "lucide-react";
 import type { Reporte, Sentido, FiltroHorario } from "@/features/colectivo-221/domain/types";
 import { FILTRO_HORARIO_POR_DEFECTO } from "@/features/colectivo-221/domain/types";
@@ -13,12 +13,21 @@ import { chipClass } from "@/lib/styles";
 export function TableroLlegadas() {
   const [sentidoSeleccionado, setSentidoSeleccionado] = useState<Sentido | "todos">("todos");
   const [filtro, setFiltro] = useState<FiltroHorario>(FILTRO_HORARIO_POR_DEFECTO);
+  const [revision, setRevision] = useState(0);
+
+  useEffect(() => {
+    const actualizar = () => setRevision((actual) => actual + 1);
+    window.addEventListener("colectivo-221:reportes-actualizados", actualizar);
+    // Volver a leer localStorage tras hidratar: en SSR la lista siempre empieza vacía.
+    actualizar();
+    return () => window.removeEventListener("colectivo-221:reportes-actualizados", actualizar);
+  }, []);
 
   const todosReportes = listarReportes();
   const reportesFiltrados = useMemo(() => {
     const sentido = sentidoSeleccionado === "todos" ? undefined : sentidoSeleccionado;
     return filtrarReportes(todosReportes, sentido, filtro);
-  }, [todosReportes, sentidoSeleccionado, filtro]);
+  }, [todosReportes, sentidoSeleccionado, filtro, revision]);
 
   // Agrupar por parada y sentido
   const paradasAgrupadas = useMemo(() => {

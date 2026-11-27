@@ -28,10 +28,10 @@ export function SeccionMapa({ paradas, paradaSeleccionadaId }: { paradas: Parada
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-bold text-ink flex items-center gap-2">
           <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
-          Mapa del recorrido
+          Paradas en el mapa
         </h3>
         <span className="text-[0.7rem] font-bold text-warning uppercase tracking-wider">
-          Placeholder hasta tener coordenadas
+          Sin coordenadas verificadas
         </span>
       </div>
       <MapaRecorrido paradas={paradas} paradaSeleccionadaId={paradaSeleccionadaId} />

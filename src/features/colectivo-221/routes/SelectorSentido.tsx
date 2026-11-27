@@ -16,24 +16,25 @@ export function SelectorSentido({ sentido, onCambio }: SelectorSentidoProps) {
         <Bus className="h-4 w-4 text-accent" aria-hidden="true" />
         Seleccioná el sentido
       </h3>
-      <div className="flex gap-2">
+      <div className="grid gap-2 sm:grid-cols-2">
         {SENTIDOS.map((s) => (
           <button
             key={s.value}
+            type="button"
+            aria-pressed={sentido === s.value}
             onClick={() => onCambio(s.value)}
-            className={`flex-1 rounded-control border px-3 py-2 text-sm font-semibold transition-colors ${
+            className={`min-h-12 rounded-control border px-3 py-2 text-left text-sm font-semibold transition-colors ${
               sentido === s.value
                 ? "border-accent bg-accent-soft text-accent-contrast"
                 : "border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-muted"
             }`}
           >
-            {s.value === "Mar del Plata → Santa Clara" ? "MDP → SC" : "SC → MDP"}
+            {s.label}
           </button>
         ))}
       </div>
       <p className="mt-3 text-[0.8rem] text-muted">
-        Este selector define en qué dirección circula el colectivo. Las paradas
-        se ordenan según ese sentido.
+        Elegí el sentido para filtrar las paradas del catálogo.
       </p>
     </div>
   );

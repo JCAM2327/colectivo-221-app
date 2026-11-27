@@ -1,19 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MapContainer, TileLayer, Polyline, Marker, Popup, useMap } from "react-leaflet";
+import { MapPin } from "lucide-react";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { useLeafletMapReady } from "./useLeafletMapReady";
-import { isMapUsable, stopMapSafely } from "./leafletSafety";
-import { createArrowIcon } from "./leafletConfig";
-import { colorForRoute } from "./routeColors";
 import "./leaflet.css";
 import type { Parada } from "@/features/colectivo-221/domain/types";
 import type { PuntoRecorrido } from "@/features/colectivo-221/domain/types";
-
-/** Centro por defecto de Mar del Plata (sin coordenadas reales de paradas aún). */
-const CENTRO_MDP: [number, number] = [-38.0021, -57.5447];
 
 /** Icono simple de parada para Leaflet. */
 const PARADA_ICON = L.divIcon({
@@ -61,7 +55,7 @@ function MapaRecorridoInterno({
 
   return (
     <MapContainer
-      center={CENTRO_MDP}
+      center={coordenadas[0]}
       zoom={13}
       scrollWheelZoom={false}
       style={{ height: "100%", width: "100%", borderRadius: "8px", border: "1px solid var(--line)" }}
@@ -70,15 +64,6 @@ function MapaRecorridoInterno({
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      {coordenadas.length > 1 && (
-        <Polyline
-          positions={coordenadas}
-          color={colorForRoute(0)}
-          weight={3}
-          opacity={0.8}
-          lineJoin="round"
-        />
-      )}
       {puntosConCoords.map((p) => (
         <Marker
           key={p.id}
@@ -111,7 +96,6 @@ export function MapaRecorrido({
   paradas: Parada[];
   paradaSeleccionadaId: string | null;
 }) {
-  const { map, setMap } = useLeafletMapReady();
   const puntosConCoords = paradas.filter((p) => p.lat != null && p.lng != null);
 
   return (
@@ -126,14 +110,13 @@ export function MapaRecorrido({
           style={{ minHeight: "300px", width: "100%" }}
         >
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-50">
-            <span className="text-4xl">🗺️</span>
+            <MapPin className="h-8 w-8 text-slate-400" aria-hidden="true" />
           </div>
           <div className="relative z-10 text-center px-4">
             <p className="text-sm font-semibold text-ink mb-1">Mapa del recorrido — línea 221</p>
-            <p className="text-xs">Sin coordenadas GPS de paradas aún.</p>
+            <p className="text-xs">No hay coordenadas de paradas disponibles.</p>
             <p className="text-[0.72rem] mt-2 text-warning">
-              ⚠ Este mapa se completará cuando existan coordenadas validadas.
-              No se muestran posiciones inventadas.
+              El mapa se habilitará cuando haya coordenadas verificadas. No se muestran posiciones inventadas.
             </p>
           </div>
         </div>
