@@ -1,6 +1,6 @@
 "use client";
 
-import { BusStop } from "lucide-react";
+import { BusFront } from "lucide-react";
 import type { Parada } from "@/app/colectivo-221/core/types";
 
 interface PanelParadaSeleccionadaProps {
@@ -12,7 +12,7 @@ export function PanelParadaSeleccionada({ parada }: PanelParadaSeleccionadaProps
     return (
       <div className="rounded-panel border border-line bg-surface p-5 sm:p-6 shadow-card">
         <h3 className="text-sm font-bold text-ink mb-3 flex items-center gap-2">
-          <BusStop className="h-4 w-4 text-accent" aria-hidden="true" />
+          <BusFront className="h-4 w-4 text-accent" aria-hidden="true" />
           Seleccioná una parada
         </h3>
         <div className="rounded-control border border-line bg-surface-muted p-8 text-center text-muted space-y-3">
@@ -31,13 +31,13 @@ export function PanelParadaSeleccionada({ parada }: PanelParadaSeleccionadaProps
   return (
     <div className="rounded-panel border border-line bg-surface p-5 sm:p-6 shadow-card">
       <h3 className="text-sm font-bold text-ink mb-3 flex items-center gap-2">
-        <BusStop className="h-4 w-4 text-accent" aria-hidden="true" />
+        <BusFront className="h-4 w-4 text-accent" aria-hidden="true" />
         Información de la parada
       </h3>
       <div className="space-y-4">
         <div className="flex items-start gap-3">
           <div className="flex-shrink-0 rounded-control border border-accent bg-accent/5 p-2">
-            <BusStop className="h-5 w-5 text-accent" aria-hidden="true" />
+            <BusFront className="h-5 w-5 text-accent" aria-hidden="true" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-base font-bold text-ink">{parada.nombre}</p>

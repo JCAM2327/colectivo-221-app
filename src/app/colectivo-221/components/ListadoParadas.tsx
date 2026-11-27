@@ -1,6 +1,6 @@
 "use client";
 
-import { BusStop, MapPin, ChevronRight } from "lucide-react";
+import { BusFront, MapPin, ChevronRight } from "lucide-react";
 import type { Parada, Sentido } from "@/app/colectivo-221/core/types";
 
 /* ============================================================================
@@ -55,7 +55,7 @@ export function ListadoParadas({
           Paradas del recorrido
         </h3>
         <div className="rounded-control border border-line bg-surface-muted p-6 text-center text-muted">
-          <BusStop className="h-6 w-6 mx-auto mb-2 opacity-40" aria-hidden="true" />
+          <BusFront className="h-6 w-6 mx-auto mb-2 opacity-40" aria-hidden="true" />
           <p className="text-sm">No hay paradas registradas para este sentido.</p>
           <p className="text-[0.8rem] mt-1">
             Los datos de paradas aún no están cargados.
